@@ -1,8 +1,9 @@
 /**
  * Kirat Singh — script.js
- * One deliberate interaction: click the terminal caption to step the ASCII
- * donut through a few frames, a nod to the actual C donut project.
- * No ambient/auto-playing animation.
+ * 1. Click the donut caption to step the ASCII donut through a few frames.
+ * 2. Light/dark toggle (remembers the choice; otherwise follows the system).
+ * 3. Nav feedback: the link for the section you're reading is marked current.
+ * No ambient animation.
  */
 
 const DONUT_FRAMES = [
@@ -41,9 +42,9 @@ const DONUT_FRAMES = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Donut
     const donutBtn = document.getElementById('donut-btn');
     const donutFrame = document.getElementById('donut-frame');
-
     if (donutBtn && donutFrame) {
         let frameIndex = 0;
         donutBtn.addEventListener('click', () => {
@@ -52,25 +53,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Gentle scroll-reveal for sections below the hero — a single quiet
-    // motion detail, not an effect. Pure progressive enhancement: the
-    // "reveal" class (and its starting opacity: 0) is only ever added by
-    // this script, so no-JS and reduced-motion visitors just see the page,
-    // fully visible, immediately.
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
-        const revealTargets = document.querySelectorAll('main > section:not(.hero)');
-        revealTargets.forEach(el => el.classList.add('reveal'));
+    // 2. Theme toggle
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light')) === 'dark';
+    const paint = () => {
+        if (!toggle) return;
+        toggle.textContent = isDark() ? 'light' : 'dark';
+        toggle.setAttribute('aria-label', 'Switch to ' + (isDark() ? 'light' : 'dark') + ' theme');
+    };
+    if (toggle) {
+        toggle.hidden = false;
+        paint();
+        toggle.addEventListener('click', () => {
+            const next = isDark() ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            paint();
+        });
+        systemDark.addEventListener('change', paint);
+    }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        revealTargets.forEach(el => observer.observe(el));
+    // 3. Current-section marker in the nav (homepage only)
+    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+        const mark = id => links.forEach(a => {
+            if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) mark(e.target.id); });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        sections.forEach(sec => observer.observe(sec));
     }
 });
