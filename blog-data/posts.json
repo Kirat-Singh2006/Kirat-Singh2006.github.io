@@ -3,60 +3,70 @@
     "slug": "2025-09-18-hello-world-a-view-behind-the-code",
     "title": "Hello, World! Welcome to My Corner of the Web",
     "date": "2025-09-18T10:00:00Z",
-    "snippet": "My first blog post: a quick introduction to my journey into computer science and what I plan to build."
+    "snippet": "My first blog post: a quick introduction to my journey into computer science and what I plan to build.",
+    "category": "Journal"
   },
   {
     "slug": "2025-11-07-surviving-mid-sems-somehow-x",
     "title": "Surviving Mid-Sems Somehow... X",
     "date": "2025-11-08T01:33:00Z",
-    "snippet": "A candid look at the chaos, code, and coffee that fueled my attempt to pass this semester's exams."
+    "snippet": "A candid look at the chaos, code, and coffee that fueled my attempt to pass this semester's exams.",
+    "category": "Journal"
   },
   {
     "slug": "2025-11-07-hello-to-a-new-look",
     "title": "Hello to a New Look =]",
     "date": "2025-11-08T05:26:00.000+05:30",
-    "snippet": "After 7 brutal hours of redesigning, we finally have a new look! Gone is the old aesthetic—this minimal, professional theme fits much better."
+    "snippet": "After 7 brutal hours of redesigning, we finally have a new look! Gone is the old aesthetic—this minimal, professional theme fits much better.",
+    "category": "Site notes"
   },
   {
     "slug": "2025-11-09-doubts-a-k-a-trying-to-figure-out-what-the-hell-i-m-doing",
     "title": "Doubts (a.k.a. the dilemma every college student goes through)",
     "date": "2025-11-09T16:59:00.000+05:30",
-    "snippet": "Somewhere between building, breaking, and documenting—figuring out where I fit in the tech universe."
+    "snippet": "Somewhere between building, breaking, and documenting—figuring out where I fit in the tech universe.",
+    "category": "Career"
   },
   {
     "slug": "2025-11-28-career-and-life-update-ig-you-can-call-it",
     "title": "Career & Life Update (SOC Route, Exams, and What’s Next)",
     "date": "2025-11-29T00:36:00.000+05:30",
-    "snippet": "A quick update on choosing SOC over GRC, wrapping up practicals, and planning my cybersecurity certification journey."
+    "snippet": "A quick update on choosing SOC over GRC, wrapping up practicals, and planning my cybersecurity certification journey.",
+    "category": "Career"
   },
   {
     "slug": "2026-01-12-post-finals-and-messing-around-in-vacations",
     "title": "Post Finals and messing around in vacations",
     "date": "2026-01-12 21:56:000+0530",
-    "snippet": "stuff I did over the vacations and after my finals."
+    "snippet": "stuff I did over the vacations and after my finals.",
+    "category": "Journal"
   },
   {
     "slug": "2026-04-10-so-its-been-a-while-kept-you-waiting-huh",
     "title": "So it's been a while... Kept you waiting huh?",
     "date": "2026-04-10T22:58:00.000+05:30",
-    "snippet": "Quick Life update part2:electric boogaloo."
+    "snippet": "Quick Life update part2:electric boogaloo.",
+    "category": "Journal"
   },
-   {
+  {
     "slug": "2026-07-05-here-we-go-again",
     "title": "Here we go again...",
     "date": "2026-07-05 16:35:00 +0530",
-    "snippet": "Diary of a dumbass"
+    "snippet": "Diary of a dumbass",
+    "category": "Journal"
   },
   {
-  "slug": "2026-08-20-new-look-again",
-  "title": "new look...again :>",
-  "date": "2026-08-20T18:16:00.000+05:30",
-  "snippet": "Site redesign after almost a year, plus summer wrap-up: an early-2010s Android MP3 player, Surveillance-Flâneur and having fun."
-},
-   {
-  "slug": "2026-09-23-so-not-a-teen-anymore-huh",
-  "title": "So not a teen anymore huh?",
-  "date": "2026-09-23 22:28:00 +0530",
-  "snippet": "Turned 20, started my final year, made a meme detector, and somehow ended up choosing NLP."
-}
+    "slug": "2026-08-20-new-look-again",
+    "title": "new look...again :>",
+    "date": "2026-08-20T18:16:00.000+05:30",
+    "snippet": "Site redesign after almost a year, plus summer wrap-up: an early-2010s Android MP3 player, Surveillance-Flâneur and having fun.",
+    "category": "Site notes"
+  },
+  {
+    "slug": "2026-09-23-so-not-a-teen-anymore-huh",
+    "title": "So not a teen anymore huh?",
+    "date": "2026-09-23 22:28:00 +0530",
+    "snippet": "Turned 20, started my final year, made a meme detector, and somehow ended up choosing NLP.",
+    "category": "Journal"
+  }
 ]
