@@ -1,9 +1,10 @@
 /**
  * Kirat Singh — script.js
- * 1. Click the donut caption to step the ASCII donut through a few frames.
- * 2. Light/dark toggle (remembers the choice; otherwise follows the system).
- * 3. Nav feedback: the link for the section you're reading is marked current.
- * No ambient animation.
+ * 1. Masthead: sizes "WRENCH" to the full column width (and again after fonts load / resize).
+ * 2. Click the donut caption to step the ASCII donut through a few frames.
+ * 3. Light/dark toggle (remembers the choice; otherwise follows the system).
+ * 4. Mobile menu, and a vermilion marker on the nav link for the section you're reading.
+ * No ambient animation, no scroll-triggered effects.
  */
 
 const DONUT_FRAMES = [
@@ -42,7 +43,25 @@ const DONUT_FRAMES = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Donut
+    const root = document.documentElement;
+
+    // 1. Masthead fit
+    const word = document.querySelector('.mast-word');
+    const fit = document.querySelector('.mast-fit');
+    if (word && fit) {
+        const size = () => {
+            const box = word.parentElement.clientWidth;
+            word.style.fontSize = '100px';
+            const w = fit.getBoundingClientRect().width;
+            if (w > 0) word.style.fontSize = Math.floor((box / w) * 100 * 1.012) + 'px';
+        };
+        size();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+        if ('ResizeObserver' in window) new ResizeObserver(size).observe(word.parentElement);
+        else window.addEventListener('resize', size);
+    }
+
+    // 2. Donut
     const donutBtn = document.getElementById('donut-btn');
     const donutFrame = document.getElementById('donut-frame');
     if (donutBtn && donutFrame) {
@@ -53,14 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Theme toggle
-    const root = document.documentElement;
+    // 3. Theme toggle
     const toggle = document.getElementById('theme-toggle');
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light')) === 'dark';
     const paint = () => {
         if (!toggle) return;
-        toggle.textContent = isDark() ? 'light' : 'dark';
+        toggle.textContent = isDark() ? 'Light' : 'Dark';
         toggle.setAttribute('aria-label', 'Switch to ' + (isDark() ? 'light' : 'dark') + ' theme');
     };
     if (toggle) {
@@ -75,8 +93,22 @@ document.addEventListener('DOMContentLoaded', () => {
         systemDark.addEventListener('change', paint);
     }
 
-    // 3. Current-section marker in the nav (homepage only)
-    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    // 4a. Mobile menu
+    const menuBtn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('site-nav');
+    if (menuBtn && nav) {
+        const setOpen = open => {
+            root.classList.toggle('menu-open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.textContent = open ? 'Close' : 'Menu';
+        };
+        menuBtn.addEventListener('click', () => setOpen(!root.classList.contains('menu-open')));
+        nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    }
+
+    // 4b. Current-section marker (homepage only)
+    const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
     const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     if ('IntersectionObserver' in window && sections.length) {
         const mark = id => links.forEach(a => {
@@ -87,5 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(e => { if (e.isIntersecting) mark(e.target.id); });
         }, { rootMargin: '-30% 0px -60% 0px' });
         sections.forEach(sec => observer.observe(sec));
+        const cover = document.getElementById('top');
+        if (cover) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(''); }), { rootMargin: '-30% 0px -60% 0px' }).observe(cover);
     }
 });

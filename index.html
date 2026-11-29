@@ -5,67 +5,262 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Wrench // Kirat Singh</title>
   <meta name="description" content="Kirat Singh a.k.a. Wrench. Security engineering, computer vision, and things built mostly out of curiosity." />
-  <meta name="theme-color" content="#edeae2" />
+  <meta name="theme-color" content="#f0ede5" />
   <link rel="canonical" href="https://kirat-singh2006.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Wrench // Kirat Singh" />
-  <meta property="og:description" content="Independent engineer. Security engineering, computer vision, and things that shouldn't work, but do." />
+  <meta property="og:description" content="Independent engineer. I build things that shouldn't work, but do." />
   <meta property="og:url" content="https://kirat-singh2006.github.io/" />
   <meta property="og:image" content="https://kirat-singh2006.github.io/me.jpg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kirat Singh","alternateName":"Wrench","url":"https://kirat-singh2006.github.io/","sameAs":["https://github.com/kirat-singh2006","https://linkedin.com/in/kirat-singh-a312a4252","https://hackerone.com/wrench_was_here"]}</script>
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico">
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <a class="skip" href="#top">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="bar">
-      <a href="#top" class="wordmark">Wrench<small>Kirat Singh</small></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#now">now</a>
-        <a href="#blog">blog</a>
-        <a href="#projects">projects</a>
-        <a href="#off-topic">off-topic</a>
-        <a href="Kirat_Singh_Resume.pdf" target="_blank" rel="noopener">resume</a>
-        <a href="https://github.com/kirat-singh2006" target="_blank" rel="noopener" class="ext">github</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" hidden>dark</button>
+      <a href="#top" class="wordmark">Wrench</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experiments">Experiments</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark</button>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <section class="hero shell" aria-labelledby="name">
-      <h1 class="name" id="name"><span>Kirat Singh /</span><span>Wrench</span></h1>
+    <!-- ============ COVER ============ -->
+    <header class="cover page" id="top">
+      <h1 class="masthead">
+        <span class="mast-kicker">Kirat Singh /</span>
+        <span class="mast-mask"><span class="mast-word"><span class="mast-fit">Wrench</span></span></span>
+      </h1>
 
-      <div class="hero-grid">
-        <div class="hero-meta">
-          <img src="me.jpg" alt="Photo of Kirat Singh" class="hero-pic" width="88" height="88" />
-          <dl class="spec">
-            <div><dt>Based in</dt><dd>Faridabad, India (IST)</dd></div>
-            <div><dt>Studying</dt><dd>BCA, expected 2028</dd></div>
-            <div><dt>Leaning into</dt><dd>security engineering, computer vision</dd></div>
-            <div><dt>Last updated</dt><dd>September 2026</dd></div>
-            <div><dt>Elsewhere</dt><dd><a href="https://github.com/kirat-singh2006" target="_blank" rel="noopener">GitHub</a>, <a href="https://linkedin.com/in/kirat-singh-a312a4252" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">HackerOne</a></dd></div>
+      <div class="issue g">
+        <p>Independent engineer. Relentlessly curious.</p>
+        <p class="mono label">Faridabad, India (IST)</p>
+        <p class="mono label">Updated September 2026</p>
+      </div>
+
+      <div class="cover-story g">
+        <p class="statement">I build things that shouldn't work, but do.</p>
+        <p class="cover-intro">A computer science student leaning into <strong>security engineering</strong> and <strong>computer vision</strong>, mostly by breaking things until I understand them.</p>
+        <figure class="plate">
+          <img src="me.jpg" width="1280" height="960" alt="Portrait of Kirat Singh in a cap and glasses, resting his chin on his fist" />
+        </figure>
+      </div>
+    </header>
+
+    <div class="page">
+
+      <!-- ============ CURRENTLY ============
+           Easy to update: edit the sentence and the four columns below. -->
+      <section class="sec g" id="now" aria-labelledby="h-now">
+        <div class="sec-head"><h2 id="h-now">Currently</h2><p class="label">Last touched: September 2026</p></div>
+        <div class="sec-body">
+          <p class="now-line">still working on the mp3 player, it's gone from skeuomorphic to ipod revival, and i also started working on this meme project to heal the soul, <a href="https://github.com/Kirat-Singh2006/its-giving" target="_blank" rel="noopener">Its-giving</a>, a computer vision project that's probably gonna get you fired if you use it in an actual meeting lol. so yeah, i'm more focused on projects that are <em>me</em> rather than a portfolio piece.</p>
+          <div class="now-grid">
+            <div class="now-col">
+              <h3 class="label">Working on</h3>
+              <ul>
+                <li><a href="#music-player">Frutiger Aero MP3 player</a><small>Android, skeuomorphic to iPod revival</small></li>
+                <li><a href="#its-giving">Its-giving</a><small>a webcam that judges your memes</small></li>
+              </ul>
+            </div>
+            <div class="now-col">
+              <h3 class="label">Exploring</h3>
+              <ul><li>MediaPipe</li><li>OpenCV</li><li>YOLOv8</li><li>CLIP</li></ul>
+            </div>
+            <div class="now-col">
+              <h3 class="label">Recently built</h3>
+              <ul>
+                <li><a href="#surveillance-flaneur">Surveillance Flâneur</a><small>July 2026</small></li>
+                <li><a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">Bug bounty on HackerOne</a><small>on the side, as wrench_was_here</small></li>
+              </ul>
+            </div>
+            <div class="now-col">
+              <h3 class="label">On repeat</h3>
+              <ul><li>Clairo, at the gym</li><li>Formula 1</li><li>Driving solo</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="sec g" id="about" aria-labelledby="h-about">
+        <div class="sec-head"><h2 id="h-about">About</h2><p class="label">Wrench</p></div>
+        <div class="sec-body">
+          <p class="lede">A 3D ASCII donut spinning in a terminal. A gesture detector that plays a song when you make a heart at your webcam. A Python script watching logs like a detective who's had too much coffee. I like my code the way I like my music: layered, a little unexpected, occasionally psychedelic. Currently a computer science student leaning into <strong>security engineering</strong> and <strong>computer vision</strong>, mostly by breaking things until I understand them.</p>
+          <p class="about-more">BCA student, expected 2028. Builds, breaks and documents, roughly in that order.</p>
+          <dl class="tools">
+            <div><dt class="label">Languages</dt><dd>Python, C, Java, JavaScript</dd></div>
+            <div><dt class="label">Security</dt><dd>Kali Linux, Burp Suite, Wireshark, Nmap, Git</dd></div>
+            <div><dt class="label">Vision / ML</dt><dd>OpenCV, YOLOv8, MediaPipe, CLIP, Flask</dd></div>
+            <div><dt class="label">Reach for when bored</dt><dd>Terminal ASCII art, gesture detection, anything with a webcam and no clear reason to exist</dd></div>
           </dl>
+          <p class="tools-note">I do bug bounty work on the side on HackerOne as <a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">wrench_was_here</a>. No percentages here: either I've shipped something with it or I haven't.</p>
         </div>
+      </section>
 
-        <div class="hero-text">
-          <p class="tagline">Independent engineer. Relentlessly curious.<em>I build things that shouldn't work, but do.</em></p>
-          <p class="hero-sub">
-            A 3D ASCII donut spinning in a terminal. A gesture detector that plays a song when you make a heart at your webcam. A Python script watching logs like a detective who's had too much coffee. I like my code the way I like my music: layered, a little unexpected, occasionally psychedelic. Currently a computer science student leaning into <strong>security engineering</strong> and <strong>computer vision</strong>, mostly by breaking things until I understand them.
-          </p>
+      <!-- ============ SELECTED WORK ============ -->
+      <section class="sec sec--wide g" id="work" aria-labelledby="h-work">
+        <div class="sec-head"><h2 id="h-work">Work</h2><p class="label">The engineer</p></div>
+        <div class="sec-body">
+
+          <!-- 1. Surveillance Flâneur: full case study -->
+          <article class="case" id="surveillance-flaneur" aria-labelledby="t-sfl">
+            <p class="label">Computer vision, AI</p>
+            <h3 class="case-title" id="t-sfl">Surveillance Flâneur</h3>
+            <dl class="facts">
+              <div><dt class="label">Stack</dt><dd>YOLOv8n, CLIP ViT-B/32, PyTorch, FastAPI, vanilla JS</dd></div>
+              <div><dt class="label">Runs</dt><dd>Locally, on edge hardware</dd></div>
+              <div><dt class="label">Status</dt><dd><span class="status">Built, public on GitHub</span></dd></div>
+              <div><dt class="label">First commit</dt><dd><time datetime="2026-07-14">14 Jul 2026</time></dd></div>
+            </dl>
+
+            <div class="case-body g">
+              <div class="case-copy">
+                <p class="big">YOLOv8 for person detection, CLIP for zero-shot style classification, and a cyberpunk-noir "invisibility index" readout on top. My favorite thing I've built.</p>
+                <p>A lightweight counter-surveillance aesthetic engine. It looks at an outfit twice, once the way a tracking camera would and once the way a stylist would, then tells you how visible you are to the machines.</p>
+                <p class="links"><a href="https://github.com/Kirat-Singh2006/Surveillance-Flaneur" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+              </div>
+              <figure class="figure">
+                <img src="assets/img/sfl-ui.webp" width="1000" height="680" loading="lazy" alt="The Surveillance Flâneur interface as it opens: a dark page with a drop zone for an image and a button labelled Initialize Telemetry Scan." />
+                <figcaption class="label">The scanner as it opens. Screenshot of the project's own frontend.</figcaption>
+              </figure>
+            </div>
+
+            <div class="block">
+              <div class="block-head"><h4 class="h-sub">How it works</h4><p class="label">From the project README</p></div>
+              <div class="flow" role="group" aria-label="Pipeline diagram, left to right">
+                <div class="node n-in"><span class="label">Input</span><b>streetfit.jpg</b><small>one outfit photo</small></div>
+                <div class="node n-det1"><span class="label">Detector</span><b>YOLOv8 nano</b><small>how confident is it that it sees a person</small></div>
+                <div class="node n-det2"><span class="label">Classifier</span><b>CLIP ViT-B/32</b><small>zero-shot match against style archetypes</small></div>
+                <div class="node n-eng1"><span class="label">Engine</span><b>Stealth metrics</b><small>turns confidence into visibility</small></div>
+                <div class="node n-eng2"><span class="label">Engine</span><b>Style matrix</b><small>picks the dominant archetype</small></div>
+                <div class="node n-comb"><span class="label">Combine</span><b>Deterministic aesthetic modifiers</b><small>style adjusts the score</small></div>
+                <div class="node n-out"><span class="label">Output</span><b>Dystopian voice critique</b><small>score, status and a verdict</small></div>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-head"><h4 class="h-sub">Decisions</h4><p class="label">Read from the source</p></div>
+              <div class="decisions">
+                <article>
+                  <h5 class="h-sub">It never leaves your machine.</h5>
+                  <p>Both models and the critique run locally, so there are no API keys, no per-token cost and no waiting on someone else's server. The page works out the backend address from wherever you opened it, so other devices on the same network can use it too.</p>
+                </article>
+                <article>
+                  <h5 class="h-sub">The critique is written, not generated.</h5>
+                  <p>No LLM call. The cynical voice is a bank of hand-written lines keyed to the detected style and the score, stitched together at random. Instant, free and always in character.</p>
+                </article>
+                <article>
+                  <h5 class="h-sub">The score is a formula, not a model.</h5>
+                  <p>Invisibility starts as 100 minus the detector's top person confidence, as a percentage. Then fashion pays rent: techwear adds 45, oversized streetwear 30, monochrome tailoring 15. Capped at 99. A clean 100 means the detector saw no one at all.</p>
+                  <table class="score">
+                    <caption class="label">Index to status</caption>
+                    <tbody>
+                      <tr><td>76 to 99</td><th scope="row">Urban Legend</th></tr>
+                      <tr><td>46 to 75</td><th scope="row">Background Noise</th></tr>
+                      <tr><td>21 to 45</td><th scope="row">Main Character (Tracked)</th></tr>
+                      <tr><td>0 to 20</td><th scope="row">Corporate Data Asset</th></tr>
+                    </tbody>
+                  </table>
+                  <ul class="chips" aria-label="Six style archetypes CLIP chooses between">
+                    <li>cyberpunk techwear silhouette</li><li>minimalist monochrome tailoring</li><li>oversized high-fashion streetwear</li><li>vintage archival workwear</li><li>gorpcore outdoor functional layers</li><li>classic casual default civilian look</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Its-giving: inverted band -->
+          <article class="case band" id="its-giving" aria-labelledby="t-ig">
+            <div class="band-grid g">
+              <div class="band-main">
+                <p class="label"><span class="status" data-state="active">In progress</span> &nbsp; Computer vision, experiment</p>
+                <h3 class="case-title" id="t-ig">Its-giving</h3>
+                <p class="pitch">Watch something funny. Get judged by your webcam.</p>
+                <p>A meme project to heal the soul. It watches your face while you watch content, works out when you're having a moment, and throws a meme on screen. Probably gonna get you fired if you use it in an actual meeting.</p>
+                <p class="links"><a href="https://github.com/Kirat-Singh2006/its-giving" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+              </div>
+              <div class="band-side">
+                <h4 class="label" style="margin-bottom:8px">The pipeline, per the README</h4>
+                <ol class="pipeline">
+                  <li>Webcam</li><li>Face detection</li><li>Facial landmarks</li><li>Expression and gesture analysis</li><li>Reaction classification</li><li>Meme selection</li><li>Overlay on screen</li>
+                </ol>
+                <p class="label" style="margin-top:14px">Python, OpenCV, MediaPipe. First commit 23 Sep 2026.</p>
+              </div>
+            </div>
+            <p class="pull">A meme appearing at the wrong time is sometimes funnier than the correct one. That's not a bug, it's a design philosophy.</p>
+            <p class="credit">Inspired by <a href="https://github.com/gazijarin/itsgiving" target="_blank" rel="noopener">its-giving</a> by Gazi (@gazisj). An independent project, not affiliated with the original.</p>
+          </article>
+
+          <!-- 3. SIEM-SOL: spec sheet -->
+          <article class="case" id="siem-sol" aria-labelledby="t-siem">
+            <div class="spec-grid g">
+              <div class="spec-lead">
+                <p class="label">Security engineering</p>
+                <h3 class="case-title" id="t-siem">SIEM-SOL</h3>
+                <p class="big" style="font-family:var(--head);font-weight:500;font-size:1.35rem;line-height:1.3;max-width:26ch">A lightweight SIEM for small networks, because apparently I wanted to know what my network was doing at 2am.</p>
+                <p class="links"><a href="https://github.com/Kirat-Singh2006/Siems-sol" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+              </div>
+              <dl class="spec">
+                <div><dt class="label">Watches</dt><dd>Authentication logs, live, for repeated failed logins. Detects log rotation.</dd></div>
+                <div><dt class="label">Responds</dt><dd>Blocks the offending IP through Windows Firewall and can email an alert.</dd></div>
+                <div><dt class="label">Interface</dt><dd>A PyQt5 GUI for settings, the live log view, and viewing or unblocking IPs.</dd></div>
+                <div><dt class="label">Remembers</dt><dd>Settings and the blocked and unblocked lists, between runs.</dd></div>
+                <div><dt class="label">Stack</dt><dd>Python, PyQt5, watchdog</dd></div>
+                <div><dt class="label">Needs</dt><dd>Windows, with Administrator rights for the blocking.</dd></div>
+                <div><dt class="label">First commit</dt><dd><time datetime="2025-07-29">29 Jul 2025</time>, public on GitHub</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 4. Music player: offset column -->
+          <article class="case" id="music-player" aria-labelledby="t-mp">
+            <div class="offset g">
+              <div class="offset-title">
+                <p class="label"><span class="status" data-state="active">In progress</span> &nbsp; Personal software</p>
+                <h3 class="case-title" id="t-mp" style="font-size:clamp(3rem,10vw,9rem)">Frutiger Aero MP3 player</h3>
+              </div>
+              <dl class="offset-facts facts">
+                <div><dt class="label">Platform</dt><dd>Android</dd></div>
+                <div><dt class="label">Look</dt><dd>Early-2010s, skeuomorphic, now heading to iPod revival</dd></div>
+                <div><dt class="label">Built</dt><dd>With a friend</dd></div>
+                <div><dt class="label">Repo</dt><dd><a href="https://github.com/Kirat-Singh2006/music-player-do-not-use-" target="_blank" rel="noopener">music-player-do-not-use- ↗</a></dd></div>
+              </dl>
+              <div class="offset-copy">
+                <p>Current WIP: a Frutiger Aero–styled MP3 player for Android. Yes, the repo name is a warning label. Read it as intended.</p>
+                <p>It pulls album artwork from the iTunes API, but the music itself is all local files.</p>
+              </div>
+              <blockquote class="offset-quote">Owning your music is cool and streaming services can't take my MP3s away from me.<a href="blog.html#2026-08-20-new-look-again">From the blog, August 2026</a></blockquote>
+            </div>
+          </article>
+
         </div>
+      </section>
 
-        <figure class="hero-plate">
-          <div class="plate">
-            <pre id="donut-frame" aria-live="polite" aria-label="ASCII donut">     ,ad8888ba,
+      <!-- ============ EXPERIMENTS ============ -->
+      <section class="sec sec--wide g" id="experiments" aria-labelledby="h-exp">
+        <div class="sec-head"><h2 id="h-exp">Experiments</h2><p class="label">The workshop</p></div>
+        <div class="sec-body">
+          <div class="workshop-top g">
+            <p class="lede">Ten small builds, dated by first commit. Some useful, some a donut.</p>
+            <figure class="specimen">
+              <pre id="donut-frame" aria-live="polite" aria-label="ASCII donut">     ,ad8888ba,
     d8"'    `"8b
    d8'        `8b
    88          88
@@ -73,186 +268,125 @@
    Y8,        ,8P
     Y8a.    .a8P
      `"Y8888Y"'</pre>
-            <button class="plate-caption" id="donut-btn" type="button">Fig. 1: the donut that started it all. Click to change the donut.</button>
+              <button id="donut-btn" type="button">Fig. 1: the donut that started it all. Click to change the donut.</button>
+            </figure>
           </div>
-        </figure>
-      </div>
-    </section>
 
-    <div class="shell">
-
-      <section class="row" id="now" aria-labelledby="h-now">
-        <div class="label"><h2 id="h-now">Currently</h2></div>
-        <div class="content">
-          <p class="now-line">
-            <span class="now-date">last touched this line: september 2026</span>
-            still working on the mp3 player, it's gone from skeuomorphic to ipod revival, and i also started working on this meme project to heal the soul, <a href="https://github.com/Kirat-Singh2006/its-giving" target="_blank" rel="noopener">Its-giving</a>, a computer vision project that's probably gonna get you fired if you use it in an actual meeting lol. so yeah, i'm more focused on projects that are <em>me</em> rather than a portfolio piece.
-          </p>
+          <ol class="index">
+            <li class="index-row">
+              <span class="no">01</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/mp3-player-using-java" target="_blank" rel="noopener">MP3 Player (Java)</a></h3><p>A desktop MP3 player GUI that vibes with the playlist in my head, from back before I knew mobile would be so much worse.</p></div>
+              <span class="tags">Java<br>Personal software</span>
+              <time class="when" datetime="2025-05">May 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">02</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/C-donut-with-funkytown" target="_blank" rel="noopener">C Donut with Funkytown</a></h3><p>A spinning ASCII donut in C, synced to Funkytown. The bit at the top of this page. Where it all started.</p><span class="detail">Z-buffer and lighting. Donut core by Andy Sloane.</span></div>
+              <span class="tags">C<br>Creative coding</span>
+              <time class="when" datetime="2025-06">Jun 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">03</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/Python-Port-Scanner-with-Banner-Grabbing" target="_blank" rel="noopener">Port Scanner with Banner Grabbing</a></h3><p>Multi-threaded socket scanner: 500+ hosts in under 10 seconds. Overkill for a college assignment, exactly right for a Saturday.</p><span class="detail">TCP scan plus service banners.</span></div>
+              <span class="tags">Python<br>Security</span>
+              <time class="when" datetime="2025-07">Jul 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">04</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/wrenchpot" target="_blank" rel="noopener">Wrenchpot</a></h3><p>A honeypot. Named after myself, obviously someone has to take responsibility for it.</p><span class="detail">A fake SSH server that never lets anyone in, and logs every attempt.</span></div>
+              <span class="tags">Python, paramiko<br>Security</span>
+              <time class="when" datetime="2025-08">Aug 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">05</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/WAF" target="_blank" rel="noopener">WAF</a></h3><p>A web application firewall built in about 12 minutes, because why not.</p></div>
+              <span class="tags">Python<br>Security</span>
+              <time class="when" datetime="2025-08">Aug 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">06</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/ReconX" target="_blank" rel="noopener">ReconX</a></h3><p>A reconnaissance tool I built right after exams, mostly to see how deep the networking rabbit hole actually goes.</p></div>
+              <span class="tags">Python<br>Security</span>
+              <time class="when" datetime="2025-11">Nov 2025</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">07</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/Gesture-Based-Mnemonic-Authentication" target="_blank" rel="noopener">Gesture-Based Mnemonic Authentication</a></h3><p>YOLOv8 + MediaPipe checking that it's actually you and not just a photo of your face.</p><span class="detail">A hand-passcode: fingertip positions against knuckles, in sequence.</span></div>
+              <span class="tags">YOLOv8, MediaPipe<br>Vision, security</span>
+              <time class="when" datetime="2026-02">Feb 2026</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">08</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/Anti-Spoofing-Liveness-Detection" target="_blank" rel="noopener">Anti-Spoofing / Liveness Detection</a></h3><p>Teaching a webcam to tell a real face from a photo of one held up to the camera.</p><span class="detail">Blink detection and a head-turn check on a face mesh.</span></div>
+              <span class="tags">Face mesh<br>Vision, security</span>
+              <time class="when" datetime="2026-02">Feb 2026</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">09</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/AI-hopless-romantic-" target="_blank" rel="noopener">AI Hopeless Romantic</a></h3><p>Make a two-handed heart at your webcam and it plays "So Easy (To Fall In Love)" by Olivia Dean. Built in February. No further comment.</p><span class="detail">A hold timer keeps the heart from flickering.</span></div>
+              <span class="tags">Python, MediaPipe<br>Creative coding</span>
+              <time class="when" datetime="2026-04">Apr 2026</time><span class="go">Repo ↗</span>
+            </li>
+            <li class="index-row">
+              <span class="no">10</span>
+              <div><h3><a href="https://github.com/Kirat-Singh2006/Particle-Mesh" target="_blank" rel="noopener">Particle Mesh</a></h3><p>Pinch your fingers to attract, spread them to repel. Magneto cosplay, technically speaking.</p><span class="detail">1,500 particles, up to two hands.</span></div>
+              <span class="tags">Python, MediaPipe<br>Creative coding</span>
+              <time class="when" datetime="2026-04">Apr 2026</time><span class="go">Repo ↗</span>
+            </li>
+          </ol>
+          <p class="label index-note">Dates are each repo's first commit.</p>
         </div>
       </section>
 
-      <section class="row" id="blog" aria-labelledby="h-blog">
-        <div class="label"><h2 id="h-blog">From the blog</h2></div>
-        <div class="content">
-          <div id="blog-list"></div>
-          <a href="blog.html" class="view-all">Read all posts →</a>
+      <!-- ============ WRITING ============ -->
+      <section class="sec g" id="writing" aria-labelledby="h-writing">
+        <div class="sec-head"><h2 id="h-writing">Writing</h2><p class="label">Journal</p></div>
+        <div class="sec-body">
+          <p class="lede" style="margin-bottom:28px">Experiments, wins, and the occasional "why did i even try this".</p>
+          <div id="blog-list" class="post-list"></div>
+          <a href="blog.html" class="view-all">All posts ↗</a>
         </div>
       </section>
 
-      <section class="row" id="projects" aria-labelledby="h-projects">
-        <div class="label"><h2 id="h-projects">Projects</h2></div>
-        <div class="content">
-
-          <div class="group">
-            <div class="group-head"><h3>Security Engineering</h3></div>
-            <div class="ledger">
-              <article class="project">
-                <div><h4>SIEM-SOL</h4><span class="ident">Kirat-Singh2006/Siems-sol</span></div>
-                <div><p>A lightweight SIEM for small networks, because apparently I wanted to know what my network was doing at 2am.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/Siems-sol" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>ReconX</h4><span class="ident">Kirat-Singh2006/ReconX</span></div>
-                <div><p>A reconnaissance tool I built right after exams, mostly to see how deep the networking rabbit hole actually goes.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/ReconX" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>Wrenchpot</h4><span class="ident">Kirat-Singh2006/wrenchpot</span></div>
-                <div><p>A honeypot. Named after myself, obviously someone has to take responsibility for it.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/wrenchpot" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>WAF</h4><span class="ident">Kirat-Singh2006/WAF</span></div>
-                <div><p>A web application firewall built in about 12 minutes, because why not.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/WAF" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>Port Scanner with Banner Grabbing</h4><span class="ident">Kirat-Singh2006/Python-Port-Scanner-with-Banner-Grabbing</span><span class="tech">Python, sockets</span></div>
-                <div><p>Multi-threaded socket scanner: 500+ hosts in under 10 seconds. Overkill for a college assignment, exactly right for a Saturday.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/Python-Port-Scanner-with-Banner-Grabbing" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-            </div>
+      <!-- ============ OFF-TOPIC ============ -->
+      <section class="sec sec--wide g" id="off-topic" aria-labelledby="h-off">
+        <div class="sec-head"><h2 id="h-off">Off-topic</h2><p class="label">Also Wrench</p></div>
+        <div class="sec-body">
+          <div class="plates">
+            <article class="pl pl--fill"><div><h3>Formula 1</h3></div><p>Leclerc, Alonso, Verstappen. Following the sport mostly for the psychology of it.</p></article>
+            <article class="pl"><div><h3>Cinema</h3></div><p>The handle "Wrench" is Watch Dogs 2, but the mindset is closer to Spider-Man: <strong>Parker Luck</strong>, near-misses, still showing up.</p></article>
+            <article class="pl pl--ink"><div><h3>Music</h3></div><p>Layered, a little psychedelic, Clairo at the gym. The soundtrack matters as much as the code.</p></article>
+            <article class="pl"><div><h3>Cars</h3></div><p>Driving solo now that I actually can.</p></article>
+            <article class="pl"><div><h3>Photo and fashion</h3></div><p>Also photography and fashion, which is how an outfit scanner ended up on my GitHub.</p></article>
+            <article class="pl"><div><h3>The internet</h3></div><p>A donut in a terminal, a webcam that judges your memes, a music player styled like the early 2010s. Raised online, it shows.</p></article>
           </div>
-
-          <div class="group">
-            <div class="group-head"><h3>Artificial Intelligence / Computer Vision</h3></div>
-            <article class="project flagship">
-              <h4>Surveillance Flâneur</h4>
-              <div class="body">
-                <div>
-                  <p>YOLOv8 for person detection, CLIP for zero-shot style classification, and a cyberpunk-noir "invisibility index" readout on top. My favorite thing I've built.</p>
-                  <span class="links"><a href="https://github.com/Kirat-Singh2006/Surveillance-Flaneur" target="_blank" rel="noopener">repo ↗</a></span>
-                </div>
-                <dl>
-                  <div><dt>Identifier</dt><dd>Kirat-Singh2006/Surveillance-Flaneur</dd></div>
-                  <div><dt>Stack</dt><dd>YOLOv8, CLIP</dd></div>
-                  <div><dt>Status</dt><dd>my favorite</dd></div>
-                </dl>
-              </div>
-            </article>
-            <div class="ledger">
-              <article class="project">
-                <div><h4>Gesture-Based Mnemonic Authentication</h4><span class="ident">Kirat-Singh2006/Gesture-Based-Mnemonic-Authentication</span><span class="tech">YOLOv8, MediaPipe</span></div>
-                <div><p>YOLOv8 + MediaPipe checking that it's actually you and not just a photo of your face.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/Gesture-Based-Mnemonic-Authentication" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>Anti-Spoofing / Liveness Detection</h4><span class="ident">Kirat-Singh2006/Anti-Spoofing-Liveness-Detection</span></div>
-                <div><p>Teaching a webcam to tell a real face from a photo of one held up to the camera.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/Anti-Spoofing-Liveness-Detection" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-            </div>
-          </div>
-
-          <div class="group">
-            <div class="group-head"><h3>Experimental Projects</h3></div>
-            <div class="notes">
-              <article class="project">
-                <h4>C Donut with Funkytown</h4>
-                <span class="ident">Kirat-Singh2006/C-donut-with-funkytown</span>
-                <span class="tech">C</span>
-                <p>A spinning ASCII donut in C, synced to Funkytown. The bit at the top of this page. Where it all started.</p>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/C-donut-with-funkytown" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <h4>AI Hopeless Romantic</h4>
-                <span class="ident">Kirat-Singh2006/AI-hopless-romantic-</span>
-                <p>Make a two-handed heart at your webcam and it plays "So Easy (To Fall In Love)" by Olivia Dean. Built in February. No further comment.</p>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/AI-hopless-romantic-" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <h4>Particle Mesh</h4>
-                <span class="ident">Kirat-Singh2006/Particle-Mesh</span>
-                <p>Pinch your fingers to attract, spread them to repel. Magneto cosplay, technically speaking.</p>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/Particle-Mesh" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-            </div>
-          </div>
-
-          <div class="group">
-            <div class="group-head"><h3>Personal Software</h3></div>
-            <div class="ledger">
-              <article class="project">
-                <div><h4>music-player-do-not-use-</h4><span class="ident">Kirat-Singh2006/music-player-do-not-use-</span><span class="tech">Android</span><span class="status" data-state="active">In progress</span></div>
-                <div><p>Current WIP: a Frutiger Aero–styled MP3 player for Android. Yes, the repo name is a warning label. Read it as intended.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/music-player-do-not-use-" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>MP3 Player (Java)</h4><span class="ident">Kirat-Singh2006/mp3-player-using-java</span><span class="tech">Java</span></div>
-                <div><p>A desktop MP3 player GUI that vibes with the playlist in my head, from back before I knew mobile would be so much worse.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/mp3-player-using-java" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-              <article class="project">
-                <div><h4>Its-giving</h4><span class="ident">Kirat-Singh2006/its-giving</span><span class="status" data-state="active">In progress</span></div>
-                <div><p>A meme project to heal the soul. A computer vision project that's probably gonna get you fired if you use it in an actual meeting.</p></div>
-                <span class="links"><a href="https://github.com/Kirat-Singh2006/its-giving" target="_blank" rel="noopener">repo ↗</a></span>
-              </article>
-            </div>
-          </div>
-
         </div>
       </section>
 
-      <section class="row" id="toolbox" aria-labelledby="h-toolbox">
-        <div class="label"><h2 id="h-toolbox">Toolbox</h2></div>
-        <div class="content">
-          <dl class="toolbox">
-            <div><dt>languages</dt><dd>Python, C, Java, JavaScript</dd></div>
-            <div><dt>security</dt><dd>Kali Linux, Burp Suite, Wireshark, Nmap, Git</dd></div>
-            <div><dt>vision / ml</dt><dd>OpenCV, YOLOv8, MediaPipe, CLIP, Flask</dd></div>
-            <div><dt>reach for when bored</dt><dd>Terminal ASCII art, gesture detection, anything with a webcam and no clear reason to exist</dd></div>
-          </dl>
-          <p class="toolbox-note">I do bug bounty work on the side on HackerOne as <a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">wrench_was_here</a>. No percentages here: either I've shipped something with it or I haven't.</p>
-        </div>
-      </section>
+    </div>
 
-      <section class="row" id="off-topic" aria-labelledby="h-off">
-        <div class="label"><h2 id="h-off">Off-topic</h2></div>
-        <div class="content">
-          <ul class="offtopic-list">
-            <li><span class="offtopic-tag">Formula 1</span><p>Leclerc, Alonso, Verstappen. Following the sport mostly for the psychology of it.</p></li>
-            <li><span class="offtopic-tag">Cinema</span><p>The handle "Wrench" is Watch Dogs 2, but the mindset is closer to Spider-Man: <strong>Parker Luck</strong>, near-misses, still showing up.</p></li>
-            <li><span class="offtopic-tag">Music</span><p>Layered, a little psychedelic, Clairo at the gym. The soundtrack matters as much as the code.</p></li>
-            <li><span class="offtopic-tag">Cars</span><p>Driving solo now that I actually can.</p></li>
-            <li><span class="offtopic-tag">Photography &amp; fashion</span><p>Also, photography and fashion.</p></li>
+    <!-- ============ CONTACT / FOOTER ============ -->
+    <footer class="contact" id="contact">
+      <div class="page">
+        <p class="label">Contact</p>
+        <p class="contact-line">Got a bug, a bounty or a bad idea?</p>
+        <div class="contact-grid g">
+          <p class="contact-id">An independent corner of the internet belonging to someone who builds, experiments, breaks things and explores technology.</p>
+          <ul class="contact-links">
+            <li><a href="https://github.com/kirat-singh2006" target="_blank" rel="noopener">GitHub <span>kirat-singh2006 ↗</span></a></li>
+            <li><a href="https://linkedin.com/in/kirat-singh-a312a4252" target="_blank" rel="noopener">LinkedIn <span>kirat-singh ↗</span></a></li>
+            <li><a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">HackerOne <span>wrench_was_here ↗</span></a></li>
+            <li><a href="Kirat_Singh_Resume.pdf" target="_blank" rel="noopener">Resume <span>PDF ↗</span></a></li>
+            <li><a href="blog.html">Blog <span>all posts</span></a></li>
           </ul>
         </div>
-      </section>
-
-    </div>
+        <div class="colophon">
+          <p>wrench out (👉ﾟヮﾟ)👉</p>
+          <p>Set in Big Shoulders Display, Familjen Grotesk, Hanken Grotesk and Martian Mono.</p>
+        </div>
+      </div>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <nav class="footer-links" aria-label="Elsewhere">
-        <a href="https://github.com/kirat-singh2006" target="_blank" rel="noopener">github</a>
-        <a href="https://linkedin.com/in/kirat-singh-a312a4252" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">hackerone</a>
-        <a href="blog.html">blog</a>
-      </nav>
-      <p class="footer-sign">wrench out (👉ﾟヮﾟ)👉</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
   <script src="blog.js"></script>

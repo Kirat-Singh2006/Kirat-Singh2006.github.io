@@ -5,23 +5,27 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Blog // Wrench</title>
   <meta name="description" content="Kirat Singh's blog — builds, breaks, exam-season chaos, and the occasional life update." />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Literata:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico">
 </head>
 <body>
+  <a class="skip" href="#blog-post-content">Skip to content</a>
 
-  <header>
-    <div class="nav-row">
-      <a href="index.html" class="wordmark">kirat<span>.</span>singh <span>//</span> wrench</a>
-      <nav class="nav-links">
-        <a href="index.html#now">now</a>
-        <a href="blog.html">blog</a>
-        <a href="index.html#projects">projects</a>
-        <a href="index.html#off-topic">off-topic</a>
-        <a href="Kirat_Singh_Resume.pdf" target="_blank">resume</a>
-        <a href="https://github.com/kirat-singh2006" target="_blank" class="ext">github</a>
+  <header class="site-header">
+    <div class="bar">
+      <a href="index.html" class="wordmark">Wrench</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#experiments">Experiments</a></li>
+          <li><a href="blog.html" aria-current="true">Writing</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark</button>
       </nav>
     </div>
   </header>
@@ -29,14 +33,25 @@
   <main>
     <div id="blog-post-content"></div>
   </main>
-  <footer>
-    <div class="wrap">
-      <div class="footer-links">
-        <a href="https://github.com/kirat-singh2006" target="_blank">github</a>
-        <a href="https://linkedin.com/in/kirat-singh-a312a4252" target="_blank">linkedin</a>
-        <a href="index.html">home</a>
+
+  <footer class="contact" id="contact">
+    <div class="page">
+      <p class="label">Contact</p>
+      <p class="contact-line">Got a bug, a bounty or a bad idea?</p>
+      <div class="contact-grid g">
+        <p class="contact-id">An independent corner of the internet belonging to someone who builds, experiments, breaks things and explores technology.</p>
+        <ul class="contact-links">
+          <li><a href="https://github.com/kirat-singh2006" target="_blank" rel="noopener">GitHub <span>kirat-singh2006 ↗</span></a></li>
+          <li><a href="https://linkedin.com/in/kirat-singh-a312a4252" target="_blank" rel="noopener">LinkedIn <span>kirat-singh ↗</span></a></li>
+          <li><a href="https://hackerone.com/wrench_was_here" target="_blank" rel="noopener">HackerOne <span>wrench_was_here ↗</span></a></li>
+          <li><a href="Kirat_Singh_Resume.pdf" target="_blank" rel="noopener">Resume <span>PDF ↗</span></a></li>
+          <li><a href="index.html">Home <span>back to the cover</span></a></li>
+        </ul>
       </div>
-      <p class="footer-sign">wrench out (👉ﾟヮﾟ)👉</p>
+      <div class="colophon">
+        <p>wrench out (👉ﾟヮﾟ)👉</p>
+        <p>Set in Big Shoulders Display, Familjen Grotesk, Hanken Grotesk and Martian Mono.</p>
+      </div>
     </div>
   </footer>
 

@@ -2,11 +2,11 @@
  * Kirat Singh Blog Data and Renderer (blog.js)
  * Fetches post metadata from blog-data/posts.json and post content from blog-data/[slug].md
  *
- * blog.html has a single mount point, #blog-post-content, that this file
- * routes into based on the URL hash — either the full post archive (no hash)
- * or a single post (#slug). Because clicking an in-page anchor link only
- * changes the hash (no full page reload, no fresh DOMContentLoaded), routing
- * is driven by a 'hashchange' listener as well as the initial load.
+ * posts.json entries: { slug, title, date, snippet, category? }  (category is optional)
+ * Reading time is computed from the post's markdown, never typed in by hand.
+ *
+ * blog.html has a single mount point, #blog-post-content, that this file routes into
+ * based on the URL hash: the archive (no hash) or a single post (#slug).
  */
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -64,15 +64,46 @@ document.addEventListener('DOMContentLoaded', () => {
         return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
+    function esc(str) {
+        return String(str == null ? '' : str).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    }
+
+    function minutesFor(body) {
+        const words = body.replace(/[#*`>\[\]()!_-]/g, ' ').split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words / 200));
+    }
+
+    // Reading time for a list of posts: fetch each markdown file once, cache for the session.
+    function fillReadingTimes(container, posts) {
+        posts.forEach(post => {
+            const el = container.querySelector('[data-read="' + post.slug + '"]');
+            if (!el) return;
+            let cached = null;
+            try { cached = sessionStorage.getItem('rt:' + post.slug); } catch (e) {}
+            if (cached) { el.textContent = cached + ' min read'; return; }
+            fetch('blog-data/' + post.slug + '.md')
+                .then(r => (r.ok ? r.text() : Promise.reject()))
+                .then(text => {
+                    const mins = minutesFor(parseMarkdown(text).body);
+                    try { sessionStorage.setItem('rt:' + post.slug, String(mins)); } catch (e) {}
+                    el.textContent = mins + ' min read';
+                })
+                .catch(() => {});
+        });
+    }
+
     function postRowHtml(post) {
-        const postLink = `blog.html#${post.slug}`;
         return `
-            <a href="${postLink}" class="post-row">
-                <div class="post-row-top">
-                    <h3>${post.title}</h3>
-                    <span class="post-date">${formatDate(post.date)}</span>
-                </div>
-                <p class="post-snippet">${post.snippet || ''}</p>
+            <a href="blog.html#${esc(post.slug)}" class="post-row">
+                <time class="post-date" datetime="${esc(post.date)}">${formatDate(post.date)}</time>
+                <span class="post-main">
+                    <h3>${esc(post.title)}</h3>
+                    <span class="post-snippet">${esc(post.snippet || '')}</span>
+                </span>
+                <span class="post-aside">
+                    ${post.category ? `<span class="post-cat">${esc(post.category)}</span>` : ''}
+                    <span data-read="${esc(post.slug)}"></span>
+                </span>
             </a>
         `;
     }
@@ -97,7 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (blogListContainer) {
             fetchPosts()
                 .then(posts => {
-                    blogListContainer.innerHTML = posts.slice(0, HOMEPAGE_LIMIT).map(postRowHtml).join('');
+                    const shown = posts.slice(0, HOMEPAGE_LIMIT);
+                    blogListContainer.innerHTML = shown.map(postRowHtml).join('');
+                    fillReadingTimes(blogListContainer, shown);
                 })
                 .catch(error => {
                     blogListContainer.innerHTML = `<p>Couldn't load posts right now. Check the console.</p>`;
@@ -112,17 +145,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mount) return;
 
     function renderArchive() {
+        document.title = 'Writing // Wrench';
         mount.innerHTML = `
-            <div class="blog-page-head">
-              <h1>the blog</h1>
-              <p>experiments, wins, and the occasional "why did i even try this"</p>
+            <div class="blog-view">
+              <div class="page blog-page-head">
+                <h1>Writing</h1>
+                <div class="issue g">
+                  <p>experiments, wins, and the occasional "why did i even try this"</p>
+                  <p class="mono label" id="post-count"></p>
+                  <p class="mono label">Newest first</p>
+                </div>
+              </div>
+              <div class="page blog-list-full"><div id="blog-list" class="post-list">Loading…</div></div>
             </div>
-            <div class="blog-list-full"><div id="blog-list">Loading…</div></div>
         `;
         const listEl = document.getElementById('blog-list');
         fetchPosts()
             .then(posts => {
                 listEl.innerHTML = posts.map(postRowHtml).join('');
+                document.getElementById('post-count').textContent = posts.length + (posts.length === 1 ? ' entry' : ' entries');
+                fillReadingTimes(listEl, posts);
             })
             .catch(error => {
                 listEl.innerHTML = `<p>Couldn't load posts right now. Check the console.</p>`;
@@ -131,25 +173,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderPost(slug) {
-        mount.innerHTML = `<p style="padding:56px 24px 0; max-width:640px; margin:0 auto;">Loading…</p>`;
-        fetch(`blog-data/${slug}.md`)
-            .then(response => {
+        mount.innerHTML = `<div class="page" style="padding-top:56px">Loading…</div>`;
+        Promise.all([
+            fetch(`blog-data/${slug}.md`).then(response => {
                 if (!response.ok) throw new Error(`Post not found at blog-data/${slug}.md`);
                 return response.text();
-            })
-            .then(markdown => {
+            }),
+            fetchPosts().catch(() => [])
+        ])
+            .then(([markdown, posts]) => {
                 const { data, body } = parseMarkdown(markdown);
+                const i = posts.findIndex(p => p.slug === slug);
+                const meta = i >= 0 ? posts[i] : {};
+                const category = data.category || meta.category || '';
+                const newer = i > 0 ? posts[i - 1] : null;
+                const older = i >= 0 && i < posts.length - 1 ? posts[i + 1] : null;
+                document.title = (data.title || 'Post') + ' // Wrench';
                 mount.innerHTML = `
-                    <article class="blog-post">
-                        <h2>${data.title}</h2>
-                        <p class="post-meta">${formatDate(data.date)}</p>
+                    <article class="blog-view page blog-post g">
+                        <div class="post-top">
+                            <a class="label" href="blog.html">Writing</a>
+                            ${category ? `<span class="label">${esc(category)}</span>` : ''}
+                        </div>
+                        <h1 class="post-title">${esc(data.title)}</h1>
+                        <dl class="post-meta">
+                            <div><dt class="label">Published</dt><dd class="mono"><time datetime="${esc(data.date)}">${formatDate(data.date)}</time></dd></div>
+                            <div><dt class="label">Reading time</dt><dd class="mono">${minutesFor(body)} min</dd></div>
+                            ${category ? `<div><dt class="label">Category</dt><dd class="mono">${esc(category)}</dd></div>` : ''}
+                        </dl>
                         <div class="post-body">${renderMarkdown(body)}</div>
-                        <a class="back-link" href="blog.html">&larr; back to all posts</a>
+                        <nav class="post-nav" aria-label="More posts">
+                            ${older ? `<a href="blog.html#${esc(older.slug)}"><span class="label">Older</span>${esc(older.title)}</a>` : '<span></span>'}
+                            ${newer ? `<a href="blog.html#${esc(newer.slug)}"><span class="label">Newer</span>${esc(newer.title)}</a>` : '<span></span>'}
+                        </nav>
+                        <a class="back-link" href="blog.html">&larr; All posts</a>
                     </article>
                 `;
             })
             .catch(error => {
-                mount.innerHTML = `<p style="padding:56px 24px 0; max-width:640px; margin:0 auto;">Couldn't load that post. ${error.message}</p>`;
+                mount.innerHTML = `<div class="page" style="padding-top:56px">Couldn't load that post. ${esc(error.message)}</div>`;
                 console.error('Error fetching post:', error);
             });
     }
